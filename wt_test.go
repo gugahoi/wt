@@ -847,6 +847,8 @@ var (
 	inTmux   = map[string]string{"TMUX": "/tmp/tmux-test,1,0"}
 	inZellij = map[string]string{"ZELLIJ": "0", "ZELLIJ_SESSION_NAME": "current"}
 	inRex    = map[string]string{"REX_SESSION": rexWhoamiLive["session_id"].(string)}
+	// Rex sets only REX_BLOCK in its terminals since 1.0.
+	inRexBlock = map[string]string{"REX_BLOCK": "block:01a271c9-df47-7ad4-8cc5-308de90a5b43"}
 )
 
 func setenv(t *testing.T, envs ...map[string]string) {
@@ -881,6 +883,8 @@ func TestAutoSelection(t *testing.T) {
 		{"tmux", []map[string]string{inTmux}, rexWhoamiLive, "tmux"},
 		{"live Rex", []map[string]string{inRex}, rexWhoamiLive, "rex"},
 		{"stale Rex", []map[string]string{inRex}, rexWhoamiStale, "tmux"},
+		{"live Rex block", []map[string]string{inRexBlock}, rexWhoamiLive, "rex"},
+		{"stale Rex block", []map[string]string{inRexBlock}, rexWhoamiStale, "tmux"},
 		{"tmux inside Rex", []map[string]string{inTmux, inRex}, rexWhoamiLive, "tmux"},
 		{"Zellij", []map[string]string{inZellij}, rexWhoamiLive, "zellij"},
 		{"Zellij inside Rex", []map[string]string{inZellij, inRex}, rexWhoamiLive, "zellij"},

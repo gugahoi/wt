@@ -476,19 +476,19 @@ func zellijHasClient(session string) bool {
 
 // Rex
 
-// rexSession is the session wt runs in, when the Rex server confirms REX_SESSION is still valid. Checking
-// an inherited REX_SESSION never starts a server.
+// rexSession is the session wt runs in, as the Rex server finds it from REX_BLOCK, which Rex sets in its
+// terminals, or REX_SESSION, which must match. Checking an inherited one never starts a server.
 func rexSession() string {
 	session := os.Getenv("REX_SESSION")
-	if session == "" {
+	if session == "" && os.Getenv("REX_BLOCK") == "" {
 		return ""
 	}
 	out, err := exec.Command("rex", "--autostart=false", "whoami", "--json").Output()
 	var whoami struct {
 		SessionID string `json:"session_id"`
 	}
-	if err == nil && json.Unmarshal(out, &whoami) == nil && whoami.SessionID == session {
-		return session
+	if err == nil && json.Unmarshal(out, &whoami) == nil && whoami.SessionID != "" && (session == "" || whoami.SessionID == session) {
+		return whoami.SessionID
 	}
 	return ""
 }
