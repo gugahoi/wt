@@ -38,9 +38,9 @@ GitHub (wt issue, wt pr):
 
 Multiplexer (WT_MULTIPLEXER=auto | tmux | zellij | rex | command):
   auto, the default, opens worktrees in the first multiplexer wt runs inside: tmux ($TMUX), Zellij ($ZELLIJ),
-  then Rex ($REX_SESSION, confirmed with the Rex server); otherwise in tmux, creating or attaching its
-  session. tmux or Zellij inside Rex picks them; set WT_MULTIPLEXER=rex for Rex. A picked multiplexer that
-  fails is reported, never swapped for another, and the worktree it was opening is kept.
+  then Rex ($REX_BLOCK or $REX_SESSION, confirmed with the Rex server); otherwise in tmux, creating or
+  attaching its session. tmux or Zellij inside Rex picks them; set WT_MULTIPLEXER=rex for Rex. A picked
+  multiplexer that fails is reported, never swapped for another, and the worktree it was opening is kept.
   tmux     One session per branch, named after it; the same branch in two repositories shares one.
   zellij   One session per worktree, labelled <repo>-<branch>-<path hash> cut to at most 24 bytes, fewer
            when Zellij's socket folder is long, so the socket path fits; a renamed session is no longer
